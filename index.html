@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Baju - Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style> 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+        nav ul li a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .btn-logout {
+            padding: 0.5rem 1.5rem;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+        .btn-logout:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        section {
+            padding: 5rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #home {
+            background: rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        #home h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        #home p {
+            font-size: 1.2rem;
+            color: #f0f0f0;
+        }
+        #produk {
+            background: white;
+            padding: 5rem 0;
+        }
+        #produk h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: #333;
+        }
+        .produk-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+        }
+        .produk-item {
+            background: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .produk-item:hover {
+            transform: translateY(-10px);
+        }
+        .produk-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .produk-item h3 {
+            padding: 1rem;
+            font-size: 1.5rem;
+        }
+        .produk-item p {
+            padding: 0 1rem;
+            color: #666;
+        }
+        .btn-pesan {
+            display: block;
+            margin: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-pesan:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+        #contact {
+            background: rgba(255, 255, 255, 0.9);
+        }
+        #contact h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: #333;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        form button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        form button:hover {
+            background: #5a67d8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav ul li {
+                margin: 0.5rem;
+            }
+            #home h1 {
+                font-size: 2rem;
+            }
+            #home p {
+                font-size: 1rem;
+            }
+            .produk-list {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul li {
+                margin: 0.25rem;
+            }
+            nav ul li a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            .btn-logout {
+                padding: 0.4rem 1rem;
+                font-size: 0.85rem;
+            }
+            #home h1 {
+                font-size: 1.5rem;
+            }
+            .produk-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="btn-logout" id="logoutBtn">Logout</button>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="container">
+            <h1>Toko Baju</h1>
+            <p>Koleksi baju terbaik untuk gaya hidup modern Anda.</p>
+        </div>
+    </section>
+
+    <section id="produk">
+        <div class="container">
+            <h2>Produk Kami</h2>
+            <div class="produk-list">
+                <div class="produk-item">
+                    <img src="https://via.placeholder.com/300x200?text=Kaos+Polos" alt="Kaos Polos">
+                    <h3>Kaos Polos</h3>
+                    <p>Kaos polos berkualitas tinggi, nyaman dipakai sehari-hari. Tersedia dalam berbagai warna.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="https://via.placeholder.com/300x200?text=Kemeja+Casual" alt="Kemeja Casual">
+                    <h3>Kemeja Casual</h3>
+                    <p>Kemeja casual dengan desain modern, cocok untuk acara santai atau kerja.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="https://via.placeholder.com/300x200?text=Jaket+Denim" alt="Jaket Denim">
+                    <h3>Jaket Denim</h3>
+                    <p>Jaket denim klasik yang tahan lama, ideal untuk gaya streetwear.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="https://via.placeholder.com/300x200?text=Dress+Casual" alt="Dress Casual">
+                    <h3>Dress Casual</h3>
+                    <p>Dress casual elegan untuk wanita, terbuat dari bahan berkualitas.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Hubungi Kami</h2>
+            <form id="contactForm">
+                <label for="nama">Nama</label>
+                <input type="text" id="nama" name="nama" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="alamat">Alamat</label>
+                <input type="text" id="alamat" name="alamat" required>
+
+                <label for="pesanan">Pesanan</label>
+                <textarea id="pesanan" name="pesanan" rows="4" required></textarea>
+
+                <button type="submit">Kirim</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // Animasi untuk tombol pesan
+        const btnPesan = document.querySelectorAll('.btn-pesan');
+        btnPesan.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = 'scale(1.1)';
+                btn.style.boxShadow = '0 4px 20px rgba(102, 126, 234, 0.4)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'scale(1)';
+                btn.style.boxShadow = 'none';
+            });
+            btn.addEventListener('click', () => {
+                alert('Pesanan Anda telah diterima! Kami akan menghubungi Anda segera.');
+                // Tambahan: Gulir ke bagian contact
+                const contactSection = document.getElementById('contact');
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Smooth scroll untuk navigasi
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Form submit handler
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda telah dikirim.');
+            contactForm.reset();
+        });
+
+        // Logout button handler - scroll to home
+        const logoutBtn = document.getElementById('logoutBtn');
+        logoutBtn.addEventListener('click', () => {
+            // Konfirmasi logout
+            const confirmLogout = confirm('Apakah Anda yakin ingin logout?');
+            if (confirmLogout) {
+                alert('Anda telah logout. Terima kasih!');
+                // Gulir ke home section
+                const homeSection = document.getElementById('home');
+                homeSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
